@@ -1,0 +1,137 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource path="res://scripts/main.gd" type="Script" id="1_main"]
+[ext_resource path="res://scripts/world_background.gd" type="Script" id="2_world"]
+
+[node name="Main" type="Node"]
+script = ExtResource("1_main")
+
+[node name="World" type="Node2D" parent="."]
+script = ExtResource("2_world")
+
+[node name="Avatars" type="Node2D" parent="."]
+
+[node name="Camera" type="Camera2D" parent="."]
+position = Vector2(640, 360)
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0
+
+[node name="Interface" type="CanvasLayer" parent="."]
+
+[node name="Status" type="Label" parent="Interface"]
+offset_left = 16.0
+offset_top = 14.0
+offset_right = 500.0
+offset_bottom = 44.0
+theme_override_colors/font_color = Color(0.494, 0.906, 0.529, 1)
+theme_override_font_sizes/font_size = 16
+text = "Offline"
+
+[node name="Help" type="Label" parent="Interface"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -340.0
+offset_top = 14.0
+offset_right = -16.0
+offset_bottom = 74.0
+grow_horizontal = 0
+text = "Move: WASD / arrows · Interact: E\nChat: Enter · Leave NPC: Esc"
+horizontal_alignment = 2
+
+[node name="Login" type="PanelContainer" parent="Interface"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220.0
+offset_top = -180.0
+offset_right = 220.0
+offset_bottom = 180.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="Interface/Login"]
+layout_mode = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 24
+
+[node name="Content" type="VBoxContainer" parent="Interface/Login/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="Interface/Login/Margin/Content"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "First Light"
+horizontal_alignment = 1
+
+[node name="Description" type="Label" parent="Interface/Login/Margin/Content"]
+layout_mode = 2
+text = "Enter the persistent world"
+horizontal_alignment = 1
+
+[node name="Name" type="LineEdit" parent="Interface/Login/Margin/Content"]
+layout_mode = 2
+max_length = 32
+placeholder_text = "Display name"
+
+[node name="Identity" type="Label" parent="Interface/Login/Margin/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.66, 0.72, 1)
+text = "Player ID: loading..."
+horizontal_alignment = 1
+
+[node name="Connect" type="Button" parent="Interface/Login/Margin/Content"]
+layout_mode = 2
+text = "Connect"
+
+[node name="NewIdentity" type="Button" parent="Interface/Login/Margin/Content"]
+layout_mode = 2
+text = "Generate a different player ID"
+
+[node name="Hint" type="Label" parent="Interface/Login/Margin/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.66, 0.72, 1)
+text = "Changing your name does not change your player ID."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Chat" type="PanelContainer" parent="Interface"]
+anchors_preset = 3
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -230.0
+offset_right = -430.0
+offset_bottom = -16.0
+grow_vertical = 0
+
+[node name="Margin" type="MarginContainer" parent="Interface/Chat"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 10
+
+[node name="Content" type="VBoxContainer" parent="Interface/Chat/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Log" type="RichTextLabel" parent="Interface/Chat/Margin/Content"]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+scroll_following = true
+text = "[color=#8b949e]Approach Mira and press E, or wait for her to notice you.[/color]"
+
+[node name="Input" type="LineEdit" parent="Interface/Chat/Margin/Content"]
+layout_mode = 2
+max_length = 300
+placeholder_text = "Press Enter to chat nearby..."
+editable = false

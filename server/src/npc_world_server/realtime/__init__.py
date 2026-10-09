@@ -1,0 +1,1 @@
+"""Authoritative realtime world simulation."""

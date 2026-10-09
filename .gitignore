@@ -1,0 +1,51 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Python
+__pycache__/
+*.py[cod]
+.Python
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.uv-cache/
+.coverage
+htmlcov/
+.venv/
+env/
+venv/
+ENV/
+*.egg-info/
+build/
+dist/
+
+# Godot
+.godot/
+client/.godot/
+client/.import/
+tools/
+Godot_*.zip
+
+# Godot editor-generated project folders
+client/export_templates/
+client/feature_profiles/
+client/script_templates/
+client/text_editor_themes/
+
+# Logs and local runtime data
+*.log
+logs/
+
+# Editors and operating systems
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db

@@ -1,0 +1,17 @@
+# Normalize text files across Windows, Linux, and macOS.
+* text=auto eol=lf
+
+# Keep Windows command scripts usable if they are added later.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Treat project assets as binary if they are added later.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.wav binary
+*.ogg binary
+*.mp3 binary
+*.ttf binary
+*.otf binary
