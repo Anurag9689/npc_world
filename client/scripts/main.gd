@@ -1,6 +1,6 @@
 extends Node
 
-const SERVER_URL := "ws://127.0.0.1:8000/ws/world/main"
+const DEFAULT_SERVER_URL := "ws://127.0.0.1:8000/ws/world/main"
 const DEFAULT_IDENTITY_PATH := "user://identity.cfg"
 const AVATAR_SCENE := preload("res://scenes/player_avatar.tscn")
 const NPC_SCENE := preload("res://scenes/npc_avatar.tscn")
@@ -23,6 +23,7 @@ var player_id := ""
 var display_name := ""
 var profile_name := "default"
 var identity_path := DEFAULT_IDENTITY_PATH
+var server_url := DEFAULT_SERVER_URL
 var avatars: Dictionary = {}
 var npc_avatars: Dictionary = {}
 var world_entities: Array = []
@@ -104,7 +105,7 @@ func _connect_to_world() -> void:
 	_clear_avatars()
 	socket = WebSocketPeer.new()
 	var url := "%s?player_id=%s&display_name=%s" % [
-		SERVER_URL,
+		server_url,
 		player_id,
 		display_name.uri_encode(),
 	]
@@ -364,7 +365,10 @@ func _configure_profile() -> void:
 	for argument in OS.get_cmdline_user_args():
 		if argument.begins_with("--profile="):
 			profile_name = _sanitize_profile(argument.trim_prefix("--profile="))
-			break
+		elif argument.begins_with("--server-url="):
+			var candidate_url := argument.trim_prefix("--server-url=").strip_edges()
+			if candidate_url.begins_with("ws://") or candidate_url.begins_with("wss://"):
+				server_url = candidate_url
 	if profile_name != "default":
 		identity_path = "user://identity_%s.cfg" % profile_name
 

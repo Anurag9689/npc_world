@@ -103,6 +103,21 @@ Copy `.env.example` to `.env` first. On Windows, run the same command in PowerSh
 
 The player UUID shown on the connection screen is the persistent identity. Changing the display name does not create another player.
 
+The client connects to the local backend (`ws://127.0.0.1:8000`) by default. To connect a client to a backend on another machine, first start the backend on a LAN-reachable interface:
+
+```bash
+cd server
+uv run uvicorn npc_world_server.main:app --host 0.0.0.0 --port 8000
+```
+
+Then start Godot with the complete WebSocket endpoint as a user argument:
+
+```text
+--server-url=ws://SERVER_HOST_OR_IP:8000/ws/world/main
+```
+
+For example, in Godot's editor use **Run > Customize Run Instances > Main Run Args**. When launching the executable directly, put the argument after `--`, for example: `Godot --path client -- --server-url=ws://192.168.1.20:8000/ws/world/main`. This prototype has no authentication or TLS, so keep LAN use to trusted networks and do not expose it directly to the public internet.
+
 For local multiplayer testing on Linux/macOS, launch two separately persisted client profiles:
 
 ```bash
@@ -140,6 +155,12 @@ uv run pytest
 Copy `.env.example` to `.env` and edit only `.env`. It is intentionally ignored by Git. The sample configuration uses `NPC_WORLD_AI_PROVIDER=fake`, which is deterministic, offline, and needs no API key. To use LiteLLM, change it to `litellm` and add a valid `BEDROCK_MANTLE_API_KEY` to your local `.env` or deployment secret manager.
 
 Never commit API keys, database credentials for shared environments, or generated runtime files. The repository's `.gitignore` excludes local environments, caches, Godot editor state, downloaded Godot binaries, and common secret-file formats.
+
+## Platform notes
+
+The application code is platform-independent: Python runs the backend and Godot runs the client on Windows, Linux, and macOS. The included `Makefile` uses POSIX shell commands, so it is a convenience layer for Linux/macOS (or Windows through WSL), not a Windows requirement. Windows users should use the PowerShell commands above or Docker Compose.
+
+`/var/lib/postgresql/data` appears in the Docker configuration only as a path **inside the Linux PostgreSQL container**. It is backed by Docker's named volume, not a host filesystem path. No repository file references a contributor's home directory or an absolute host-machine path.
 
 ## Repository layout
 

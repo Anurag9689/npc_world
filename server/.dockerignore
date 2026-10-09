@@ -1,0 +1,14 @@
+# Local environments and tool caches are not needed in the container image.
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+__pycache__/
+*.py[cod]
+
+# Development-only files
+tests/
+scripts/
+.python-version
+*.log
+.env
