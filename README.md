@@ -172,23 +172,3 @@ ai_native_persistent_2d_social_world.md  Product vision
 implementation_plan.md         Phased implementation plan
 compose.yaml                   Local database/backend Compose stack
 ```
-
-## Before your first GitHub push
-
-Review what Git will publish, especially if you have ever staged files before:
-
-```bash
-git status --short
-git check-ignore -v .env Godot_v4.7.2-stable_linux.x86_64.zip server/.venv
-```
-
-This directory does not currently contain Git repository metadata, so initialize it before making the first commit if needed:
-
-```bash
-git init
-git add .
-git status
-git commit -m "Initial commit"
-```
-
-Create an empty GitHub repository, add it as `origin`, and push your default branch. Choose and add a license before publishing if you want others to have explicit permission to reuse the code; no license has been selected for this project yet.
